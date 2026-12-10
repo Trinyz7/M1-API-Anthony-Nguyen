@@ -6,3 +6,4 @@ localResources:
   collections:
     - ../TP_API_REST_Anthony_Nguyen/universityapi/universityapi
     - ../TP API TMDB - Anthony Nguyen
+    - ../TP API TMDB - Anthony Nguyen.postman_collection.json
