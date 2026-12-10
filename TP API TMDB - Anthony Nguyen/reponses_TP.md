@@ -98,16 +98,15 @@ Remarque : le sujet parle de « note IMDB », mais l'API TMDB donne la note des 
 Chaque dossier et chaque requête de la collection a une description (onglet Docs) : endpoint, paramètres, ce qu'on trouve dans la réponse. Postman s'en sert pour générer la documentation.
 
 Étapes pour la publier :
-1. Vider la valeur de `api_key` dans les variables de la collection avant de publier, sinon ma clé apparaît dans les exemples d'URL de la doc publique.
-2. Clic droit sur la collection > View documentation.
-3. Bouton **Publish** en haut à droite.
-4. Choisir l'environnement (aucun, pour ne pas exposer la clé), garder la mise en page par défaut, puis **Publish Collection**.
-5. Postman donne une URL publique du type `https://documenter.getpostman.com/view/...`.
+1. Vérifier que la variable `api_key` de la collection est vide (ma clé est seulement dans l'environnement local), sinon elle apparaîtrait dans la doc publique.
+2. Ouvrir la collection dans Postman puis cliquer sur **Publish docs site**.
+3. Postman redirige vers **Fern**, l'outil qu'il utilise maintenant pour publier les docs (on n'obtient plus une adresse en documenter.getpostman.com comme avant).
+4. Choisir un titre et un nom de domaine (`tp-api-tmdb-anthony-nguyen`), garder le reste par défaut et publier. Le déploiement prend 1 à 3 minutes : pendant ce temps l'adresse renvoie un 503, puis la page s'affiche.
 
 **Question : est-ce que mon URL est bien publiée et accessible depuis le web ?**
-Oui. Pour le vérifier j'ai ouvert l'URL dans une fenêtre de navigation privée (donc sans être connecté à Postman) : la page s'affiche et on voit toutes les requêtes avec leur description. La page renvoie un code 200, elle est donc accessible par n'importe qui qui a le lien. Si on dépublie la collection, le lien ne marche plus.
+Oui. Je l'ai ouverte en navigation privée, donc sans être connecté : la page s'affiche avec les exercices et la description de chaque requête, et ma clé API n'apparaît nulle part. Le serveur répond 200, la doc est donc accessible à n'importe qui qui a le lien.
 
-URL de ma documentation : _à coller ici_
+URL de ma documentation : https://tp-api-tmdb-anthony-nguyen.docs.buildwithfern.com
 
 ## Export
 
