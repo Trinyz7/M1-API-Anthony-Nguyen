@@ -15,7 +15,7 @@ Si la clé est fausse ou absente, l'API renvoie un **401** (non authentifié). S
 
 `GET {{base_url}}/search/movie?api_key={{api_key}}&query=Inception&language=fr-FR`
 
-La réponse est un objet JSON avec `page`, `total_pages`, `total_results` et un tableau `results`. Chaque film du tableau a notamment un `id`, un `title`, une `release_date`, un `overview` et une `vote_average`. Le premier résultat est bien Inception (2010), avec l'ID TMDB **27205**. On voit aussi d'autres films qui contiennent « Inception » dans leur titre (documentaires, making-of…).
+La réponse est un objet JSON avec `page`, `total_pages`, `total_results` et un tableau `results`. Chaque film du tableau a notamment un `id`, un `title`, une `release_date`, un `overview` et une `vote_average`. Le premier résultat est bien Inception (2010), avec l'ID TMDB **27205**. On voit aussi d'autres titres qui contiennent le mot « Inception » (Inception: The Cobol Job, des parodies…).
 
 ## Exercice 1.2 – Recherche avec filtres multiples
 
@@ -29,7 +29,7 @@ Paramètres utilisés :
 - `vote_count.gte=1000` : au moins 1000 votes, sinon on récupère des films inconnus notés 10/10 par deux personnes
 - `sort_by=vote_average.desc` : du mieux noté au moins bien noté
 
-On retrouve en tête des films comme Inception, Shutter Island, Toy Story 3 ou Le Discours d'un roi.
+J'obtiens 23 films. En tête on retrouve Inception, Shutter Island, Senna et Incendies, et un peu plus bas Toy Story 3.
 
 ## Exercice 2 – Détails d'un film
 
@@ -37,7 +37,7 @@ On retrouve en tête des films comme Inception, Shutter Island, Toy Story 3 ou L
 
 `GET {{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR&append_to_response=credits`
 
-On obtient le titre, la date de sortie (2010-07-15), le synopsis (`overview`), la durée (`runtime` : 148 min), les genres, le budget, la note… Les acteurs ne sont pas dans la réponse de base, c'est pour ça que j'ai ajouté `append_to_response=credits` : la liste des acteurs arrive dans `credits.cast` (Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page…) sans faire une deuxième requête.
+On obtient le titre, la date de sortie (2010-07-15), le synopsis (`overview`), la durée (`runtime` : 148 min), les genres, le budget, la note… Les acteurs ne sont pas dans la réponse de base, c'est pour ça que j'ai ajouté `append_to_response=credits` : la liste des acteurs arrive dans `credits.cast` (Leonardo DiCaprio, Joseph Gordon-Levitt, Ken Watanabe, Tom Hardy…) sans faire une deuxième requête.
 
 Le sujet parle d'ID IMDB : la réponse contient le champ `imdb_id` (`tt1375666`). Pour faire le chemin inverse (partir de l'ID IMDB), j'ai ajouté une deuxième requête :
 
