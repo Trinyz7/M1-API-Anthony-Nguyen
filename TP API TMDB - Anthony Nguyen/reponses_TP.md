@@ -5,7 +5,7 @@ Anthony Nguyen – M1
 
 J'ai créé un compte sur TMDB puis récupéré ma clé API dans Paramètres > API. Dans Postman j'ai créé une collection « TP API TMDB - Anthony Nguyen » avec deux variables :
 - `base_url` = `https://api.themoviedb.org/3`
-- `api_key` = ma clé (renseignée seulement en local, voir l'exercice 7)
+- `api_key` : laissée vide dans la collection. Ma vraie clé est dans un environnement Postman (« New Environment ») que je sélectionne en haut à droite. L'environnement est prioritaire sur la collection, et comme ça la clé ne se retrouve ni dans la doc publiée ni sur GitHub (voir l'exercice 7).
 
 Toutes les requêtes sont des **GET** : on lit des données, on ne modifie rien sur le serveur. La clé est passée en paramètre `api_key` dans l'URL. J'ai aussi ajouté `language=fr-FR` pour avoir les titres et résumés en français.
 

@@ -8,17 +8,21 @@ import sys
 
 import api
 
-# 1. Récupération des données (on s'arrête proprement si l'API ne répond pas)
-try:
-    utilisateurs = api.get_users()
-    articles = api.get_posts()
-    commentaires = api.get_comments()
-    taches = api.get_todos()
-    albums = api.get_albums()
-except api.ApiInjoignable as e:
-    print("Erreur :", e)
-    print("Le rapport n'a pas pu être généré.")
-    sys.exit(1)
+# 1. Récupération des données : une requête par route
+# Si une route ne répond pas, on s'arrête proprement avec un message.
+donnees = {}
+for route in ["users", "posts", "comments", "todos", "albums"]:
+    resultat = api.appel_api("/" + route)
+    if resultat is None:
+        print("L'API est injoignable, le rapport n'a pas pu être généré.")
+        sys.exit(1)
+    donnees[route] = resultat
+
+utilisateurs = donnees["users"]
+articles = donnees["posts"]
+commentaires = donnees["comments"]
+taches = donnees["todos"]
+albums = donnees["albums"]
 
 # 2. Calculs pour chaque utilisateur
 # On retrouve l'auteur d'un commentaire en passant par son article : postId -> userId
@@ -69,6 +73,7 @@ for u in utilisateurs:
     })
 
 # Tri par nombre de commentaires reçus, du plus grand au plus petit
+# key indique sur quelle valeur trier, reverse=True pour l'ordre décroissant
 lignes.sort(key=lambda ligne: ligne["commentaires_recus"], reverse=True)
 
 # 3. Export CSV

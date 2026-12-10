@@ -65,7 +65,7 @@ Résultat :
 
 ## Exercice 6 – Rapport d'activité
 
-`api.py` regroupe les appels : une fonction par route, avec un timeout, de nouveaux essais en cas d'erreur et un compteur de requêtes. `rapport.py` l'importe, calcule les statistiques puis écrit `rapport.csv` et `rapport.json`.
+`api.py` contient la fonction `appel_api(route)` de l'exercice 5, adaptée : timeout de 2 s, nouveaux essais en cas d'erreur réseau ou 5xx, renvoie `None` si ça échoue, et un compteur de requêtes. `rapport.py` l'importe, calcule les statistiques puis écrit `rapport.csv` et `rapport.json`.
 
 Résultat dans le terminal :
 ```
@@ -78,7 +78,7 @@ Nombre de requêtes HTTP envoyées : 5
 Respect des contraintes :
 - **5 requêtes au total** (`/users`, `/posts`, `/comments`, `/todos`, `/albums`), une par route.
 - **Aucun id ni nombre d'utilisateurs en dur** : on boucle sur la liste renvoyée par `/users`. Les commentaires reçus sont retrouvés en passant par l'article (`postId` → `userId`).
-- **Si l'API est injoignable**, `api.py` lève une exception `ApiInjoignable` après 3 essais. `rapport.py` l'attrape, affiche « Le rapport n'a pas pu être généré » et s'arrête avec `sys.exit(1)`. Je l'ai testé en changeant l'URL par une adresse qui n'existe pas.
+- **Si l'API est injoignable**, `appel_api` renvoie `None` après 3 essais. `rapport.py` le vérifie après chaque route, affiche « L'API est injoignable, le rapport n'a pas pu être généré » et s'arrête avec `sys.exit(1)`. Je l'ai testé en changeant l'URL par une adresse qui n'existe pas.
 
 Remarques :
 - Le tri par commentaires reçus ne change rien ici, car tout le monde en a 50. Il en va de même pour les articles (10), les tâches (20) et les albums (10). Pour « le plus actif », j'ai donc pris le meilleur taux de tâches terminées. Chelsey Dietrich et Clementina DuBuque sont à égalité à 60 % ; le script garde le premier trouvé.
