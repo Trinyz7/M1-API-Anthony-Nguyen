@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  Une requête de détails par film pour comparer les notes TMDB (vote_average). Les IDs viennent de l'exercice 4 (liste `cast` de /person/6193/movie_credits).
+
+  IDs retenus : 27205, 597, 1422, 11324, 106646, 68718, 640, 281957.
+
+  Réponse à la question : les trois films les mieux notés sont Inception (8,373), puis Django Unchained et Shutter Island à égalité (8,194). Les Infiltrés est 4e avec 8,16 (relevé du 10/12/2026, détail dans reponses_TP.md). Attention, les notes TMDB bougent tous les jours avec les nouveaux votes, le classement peut légèrement changer selon le jour où on lance les requêtes.
+order: 7000

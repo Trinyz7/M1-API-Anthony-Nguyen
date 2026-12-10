@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /search/person
+
+  Paramètre `query` : nom de l'acteur.
+
+  Dans `results`, le champ `id` donne l'ID TMDB de l'acteur (6193 pour Leonardo DiCaprio). `known_for` donne quelques films connus.
+url: "{{base_url}}/search/person?api_key={{api_key}}&query=Leonardo DiCaprio&language=fr-FR"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  query: Leonardo DiCaprio
+  language: fr-FR
+order: 1000

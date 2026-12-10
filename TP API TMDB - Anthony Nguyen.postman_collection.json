@@ -1,0 +1,567 @@
+{
+  "info": {
+    "_postman_id": "acf73c2d-f569-4cc6-8d39-3009d91ce786",
+    "name": "TP API TMDB - Anthony Nguyen",
+    "description": "Collection du TP « Utilisation d'une API » avec l'API TMDB (version 3).\n\nToutes les requêtes utilisent le verbe GET : on ne fait que lire des données, rien n'est modifié côté serveur.\n\nAvant de lancer les requêtes, renseigner la variable `api_key` (onglet Variables de la collection) avec sa propre clé TMDB. La variable `base_url` vaut https://api.themoviedb.org/3.\n\nCodes de retour à connaître : 200 = OK, 401 = clé absente ou invalide, 404 = ressource introuvable (mauvais ID).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Exercice 1.1 - Recherche par titre",
+      "description": "Recherche d'un film à partir de son titre.",
+      "item": [
+        {
+          "name": "Rechercher un film par titre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /search/movie\n\nParamètres :\n- `query` : titre recherché (obligatoire)\n- `language` : langue des résultats\n\nRéponse : un objet JSON avec `page`, `total_results`, `total_pages` et une liste `results` contenant les films trouvés (id, title, release_date, vote_average, overview...).",
+            "url": {
+              "raw": "{{base_url}}/search/movie?api_key={{api_key}}&query=Inception&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "movie"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "query",
+                  "value": "Inception"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 1.2 - Recherche avec filtres",
+      "description": "Recherche de films avec plusieurs filtres (année, note, nombre de votes, tri).",
+      "item": [
+        {
+          "name": "Films de 2010 bien notés",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /discover/movie (le endpoint /search/movie ne permet pas de filtrer sur la note).\n\nParamètres :\n- `primary_release_year` : année de sortie\n- `vote_average.gte` : note minimale\n- `vote_count.gte` : nombre minimum de votes (évite les films notés par 3 personnes)\n- `sort_by` : tri des résultats\n- `language` : langue des résultats",
+            "url": {
+              "raw": "{{base_url}}/discover/movie?api_key={{api_key}}&language=fr-FR&primary_release_year=2010&vote_average.gte=7.5&vote_count.gte=1000&sort_by=vote_average.desc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "discover",
+                "movie"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "primary_release_year",
+                  "value": "2010"
+                },
+                {
+                  "key": "vote_average.gte",
+                  "value": "7.5"
+                },
+                {
+                  "key": "vote_count.gte",
+                  "value": "1000"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "vote_average.desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 2 - Détails d'un film",
+      "description": "Détails complets d'un film à partir de son ID TMDB.",
+      "item": [
+        {
+          "name": "Détails d'Inception (ID 27205)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /movie/{movie_id}\n\nL'ID 27205 (Inception) vient du résultat de l'exercice 1.1.\n\n`append_to_response=credits` ajoute la liste des acteurs (`credits.cast`) dans la même réponse, sinon il faudrait une deuxième requête.\n\nChamps utiles : title, release_date, overview, runtime, genres, vote_average, credits.cast.",
+            "url": {
+              "raw": "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR&append_to_response=credits",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "append_to_response",
+                  "value": "credits"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrouver Inception par son ID IMDB",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /find/{external_id}\n\nLe sujet parle d'ID IMDB. TMDB ne prend pas directement l'ID IMDB dans /movie/{id}, il faut passer par /find avec `external_source=imdb_id`.\n\ntt1375666 est l'ID IMDB d'Inception (on le trouve dans le champ `imdb_id` de la requête précédente). La réponse contient une liste `movie_results` avec le film et son ID TMDB (27205).",
+            "url": {
+              "raw": "{{base_url}}/find/tt1375666?api_key={{api_key}}&external_source=imdb_id&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "find",
+                "tt1375666"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "external_source",
+                  "value": "imdb_id"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 3 - Recherche d'un acteur",
+      "description": "Recherche d'une personne par son nom.",
+      "item": [
+        {
+          "name": "Rechercher Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /search/person\n\nParamètre `query` : nom de l'acteur.\n\nDans `results`, le champ `id` donne l'ID TMDB de l'acteur (6193 pour Leonardo DiCaprio). `known_for` donne quelques films connus.",
+            "url": {
+              "raw": "{{base_url}}/search/person?api_key={{api_key}}&query=Leonardo DiCaprio&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "person"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "query",
+                  "value": "Leonardo DiCaprio"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 4 - Filmographie d'un acteur",
+      "description": "Liste des films d'un acteur à partir de son ID.",
+      "item": [
+        {
+          "name": "Filmographie de DiCaprio (ID 6193)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /person/{person_id}/movie_credits\n\nRéponse : deux listes, `cast` (films où il joue, avec le personnage dans `character`) et `crew` (films où il a un autre rôle, par exemple producteur).",
+            "url": {
+              "raw": "{{base_url}}/person/6193/movie_credits?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "person",
+                "6193",
+                "movie_credits"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 5 - Films populaires",
+      "description": "Films populaires du moment. L'API renvoie 20 films par page, donc 2 pages pour avoir les 30 premiers.",
+      "item": [
+        {
+          "name": "Films populaires - page 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Endpoint : GET /movie/popular\n\nPage 1 : films 1 à 20.",
+            "url": {
+              "raw": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "popular"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Films populaires - page 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Page 2 : films 21 à 40. On garde les 10 premiers pour arriver à 30.",
+            "url": {
+              "raw": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "popular"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "page",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exercice 6 - Notes des films de DiCaprio",
+      "description": "Une requête de détails par film pour comparer les notes TMDB (vote_average). Les IDs viennent de l'exercice 4 (liste `cast` de /person/6193/movie_credits).\n\nIDs retenus : 27205, 597, 1422, 11324, 106646, 68718, 640, 281957.\n\nRéponse à la question : les trois films les mieux notés sont Inception (8,373), puis Django Unchained et Shutter Island à égalité (8,194). Les Infiltrés est 4e avec 8,16 (relevé du 10/12/2026, détail dans reponses_TP.md). Attention, les notes TMDB bougent tous les jours avec les nouveaux votes, le classement peut légèrement changer selon le jour où on lance les requêtes.",
+      "item": [
+        {
+          "name": "Détails - Inception (27205)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/27205 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Titanic (597)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/597 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/597?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "597"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Les Infiltrés (1422)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/1422 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/1422?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "1422"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Shutter Island (11324)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/11324 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/11324?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "11324"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Le Loup de Wall Street (106646)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/106646 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/106646?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "106646"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Django Unchained (68718)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/68718 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/68718?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "68718"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - Arrête-moi si tu peux (640)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/640 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/640?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "640"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Détails - The Revenant (281957)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "GET /movie/281957 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`.",
+            "url": {
+              "raw": "{{base_url}}/movie/281957?api_key={{api_key}}&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "281957"
+              ],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{api_key}}"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.themoviedb.org/3"
+    },
+    {
+      "key": "api_key",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+$kind: collection
+description: Détails complets d'un film à partir de son ID TMDB.
+order: 3000

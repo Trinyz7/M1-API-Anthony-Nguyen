@@ -1,0 +1,3 @@
+$kind: collection
+description: Films populaires du moment. L'API renvoie 20 films par page, donc 2 pages pour avoir les 30 premiers.
+order: 6000

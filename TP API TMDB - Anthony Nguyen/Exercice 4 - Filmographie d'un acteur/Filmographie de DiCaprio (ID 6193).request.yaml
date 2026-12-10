@@ -1,0 +1,11 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /person/{person_id}/movie_credits
+
+  Réponse : deux listes, `cast` (films où il joue, avec le personnage dans `character`) et `crew` (films où il a un autre rôle, par exemple producteur).
+url: "{{base_url}}/person/6193/movie_credits?api_key={{api_key}}&language=fr-FR"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  language: fr-FR
+order: 1000

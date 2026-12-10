@@ -1,0 +1,3 @@
+$kind: collection
+description: Recherche de films avec plusieurs filtres (année, note, nombre de votes, tri).
+order: 2000

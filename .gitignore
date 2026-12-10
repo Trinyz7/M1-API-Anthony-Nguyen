@@ -1,0 +1,13 @@
+# Clé API TMDB : stockée dans l'environnement Postman, ne doit pas partir sur GitHub
+postman/environments/
+postman/globals/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# TP API REST : pas à rendre
+TP_API_REST_Anthony_Nguyen/

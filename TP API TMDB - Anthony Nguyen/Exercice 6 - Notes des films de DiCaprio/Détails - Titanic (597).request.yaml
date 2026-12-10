@@ -1,0 +1,8 @@
+$kind: http-request
+description: "GET /movie/597 : on relève `vote_average` (note sur 10), `vote_count` et `popularity`."
+url: "{{base_url}}/movie/597?api_key={{api_key}}&language=fr-FR"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  language: fr-FR
+order: 2000

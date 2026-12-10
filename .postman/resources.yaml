@@ -1,0 +1,8 @@
+# Use this workspace to collaborate
+workspace:
+  id: 9a4e192c-4cea-4b13-8714-393291906c52
+
+localResources:
+  collections:
+    - ../TP_API_REST_Anthony_Nguyen/universityapi/universityapi
+    - ../TP API TMDB - Anthony Nguyen

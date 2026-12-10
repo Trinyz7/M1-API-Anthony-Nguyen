@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /find/{external_id}
+
+  Le sujet parle d'ID IMDB. TMDB ne prend pas directement l'ID IMDB dans /movie/{id}, il faut passer par /find avec `external_source=imdb_id`.
+
+  tt1375666 est l'ID IMDB d'Inception (on le trouve dans le champ `imdb_id` de la requête précédente). La réponse contient une liste `movie_results` avec le film et son ID TMDB (27205).
+url: "{{base_url}}/find/tt1375666?api_key={{api_key}}&external_source=imdb_id&language=fr-FR"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  external_source: imdb_id
+  language: fr-FR
+order: 2000

@@ -1,0 +1,9 @@
+$kind: http-request
+description: "Page 2 : films 21 à 40. On garde les 10 premiers pour arriver à 30."
+url: "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=2"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  language: fr-FR
+  page: "2"
+order: 2000

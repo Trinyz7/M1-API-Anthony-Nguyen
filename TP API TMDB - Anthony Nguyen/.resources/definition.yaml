@@ -1,0 +1,12 @@
+$kind: collection
+description: |-
+  Collection du TP « Utilisation d'une API » avec l'API TMDB (version 3).
+
+  Toutes les requêtes utilisent le verbe GET : on ne fait que lire des données, rien n'est modifié côté serveur.
+
+  Avant de lancer les requêtes, renseigner la variable `api_key` (onglet Variables de la collection) avec sa propre clé TMDB. La variable `base_url` vaut https://api.themoviedb.org/3.
+
+  Codes de retour à connaître : 200 = OK, 401 = clé absente ou invalide, 404 = ressource introuvable (mauvais ID).
+variables:
+  base_url: https://api.themoviedb.org/3
+  api_key: ""

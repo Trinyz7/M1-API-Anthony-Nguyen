@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /search/movie
+
+  Paramètres :
+  - `query` : titre recherché (obligatoire)
+  - `language` : langue des résultats
+
+  Réponse : un objet JSON avec `page`, `total_results`, `total_pages` et une liste `results` contenant les films trouvés (id, title, release_date, vote_average, overview...).
+url: "{{base_url}}/search/movie?api_key={{api_key}}&query=Inception&language=fr-FR"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  query: Inception
+  language: fr-FR
+order: 1000

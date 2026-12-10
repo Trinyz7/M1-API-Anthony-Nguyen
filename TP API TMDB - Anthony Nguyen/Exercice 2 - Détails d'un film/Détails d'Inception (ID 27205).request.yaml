@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /movie/{movie_id}
+
+  L'ID 27205 (Inception) vient du résultat de l'exercice 1.1.
+
+  `append_to_response=credits` ajoute la liste des acteurs (`credits.cast`) dans la même réponse, sinon il faudrait une deuxième requête.
+
+  Champs utiles : title, release_date, overview, runtime, genres, vote_average, credits.cast.
+url: "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR&append_to_response=credits"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  language: fr-FR
+  append_to_response: credits
+order: 1000

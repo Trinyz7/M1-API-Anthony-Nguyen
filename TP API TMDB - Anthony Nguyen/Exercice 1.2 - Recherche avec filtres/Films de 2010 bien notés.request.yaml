@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Endpoint : GET /discover/movie (le endpoint /search/movie ne permet pas de filtrer sur la note).
+
+  Paramètres :
+  - `primary_release_year` : année de sortie
+  - `vote_average.gte` : note minimale
+  - `vote_count.gte` : nombre minimum de votes (évite les films notés par 3 personnes)
+  - `sort_by` : tri des résultats
+  - `language` : langue des résultats
+url: "{{base_url}}/discover/movie?api_key={{api_key}}&language=fr-FR&primary_release_year=2010&vote_average.gte=7.5&vote_count.gte=1000&sort_by=vote_average.desc"
+method: GET
+queryParams:
+  api_key: "{{api_key}}"
+  language: fr-FR
+  primary_release_year: "2010"
+  vote_average.gte: "7.5"
+  vote_count.gte: "1000"
+  sort_by: vote_average.desc
+order: 1000
